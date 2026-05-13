@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hayfutbol-unifi"
+version = "0.1.0"
+description = "Sincroniza IPs bloqueadas por LaLiga desde hayahora.futbol con una regla PBR de UniFi."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Retloldin" }]
+dependencies = []
+
+[project.scripts]
+hayfutbol = "hayfutbol_unifi.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

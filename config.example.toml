@@ -1,0 +1,60 @@
+[source]
+# Endpoints conocidos:
+# any, movistar, digi, vodafone, orange, masmovil
+provider = "any"
+endpoints.any = "https://hayahora.futbol/estado/blocked-any.txt"
+endpoints.movistar = "https://hayahora.futbol/estado/blocked-movistar.txt"
+endpoints.digi = "https://hayahora.futbol/estado/blocked-digi.txt"
+endpoints.vodafone = "https://hayahora.futbol/estado/blocked-vodafone.txt"
+endpoints.orange = "https://hayahora.futbol/estado/blocked-orange.txt"
+endpoints.masmovil = "https://hayahora.futbol/estado/blocked-masmovil.txt"
+timeout_seconds = 15
+
+[aggregation]
+target_max_entries = 250
+allow_overinclude = true
+initial_overinclude_prefix = 29
+minimum_overinclude_prefix = 23
+exclude_private = true
+
+[unifi]
+base_url = "https://192.168.1.1"
+site = "default"
+verify_tls = false
+
+# Metodo de autenticacion: auto, api_key, local
+auth_method = "auto"
+
+# Recomendado para UniFi Network 10.x: Settings > Control Plane > Integrations.
+# Si api_key tiene valor, se usara X-API-KEY y no habra login.
+api_key = ""
+
+# Alternativa: usuario local sin MFA/2FA. Se usa POST /api/auth/login.
+username = "local-user"
+password = "change-me"
+
+# La regla PBR debe existir. El ID es el campo _id de trafficroutes.
+rule_id = "replace-with-existing-policy-route-id"
+
+[runtime]
+empty_interval_seconds = 600
+active_interval_seconds = 60
+state_file = "state.json"
+log_file = "hayfutbol-unifi.log"
+log_level = "INFO"
+
+[notifications]
+enabled = false
+
+[notifications.telegram]
+enabled = false
+bot_token = ""
+chat_id = ""
+
+[notifications.discord]
+enabled = false
+webhook_url = ""
+
+[notifications.slack]
+enabled = false
+webhook_url = ""

@@ -1,0 +1,16 @@
+[Unit]
+Description=HayFutbol UniFi PBR sync
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=hayfutbol
+WorkingDirectory=/opt/hayfutbol-unifi
+Environment=HAYFUTBOL_CONFIG=/opt/hayfutbol-unifi/config.toml
+ExecStart=/opt/hayfutbol-unifi/.venv/bin/hayfutbol run
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
